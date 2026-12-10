@@ -3,7 +3,7 @@ import { Routes, Route ,Navigate} from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import Problems from "./pages/Problems";
-import Discussion from "./pages/Discussion";
+
 import SkillTrack from "./pages/SkillTrack";
 import ProblemDetails from "./pages/ProblemDetails";
 import Login from "./pages/Login";
@@ -49,7 +49,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/problems" element={<Problems />} />
         <Route path="/problems/:id" element={<ProblemDetails />} />
-        <Route path="/discussion" element={<Discussion />} />
+       
         <Route path="/battle" element={<Battle />} />
         <Route
           path="/login"

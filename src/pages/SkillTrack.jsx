@@ -28,7 +28,6 @@ function SkillProgress({ name, percent }) {
 function SkillTrack() {
   const user = getCurrentUser();
 
-  // If no user is logged in, show a login message.
   if (!user) {
     return (
       <main className="page skilltrack-page">
@@ -44,42 +43,52 @@ function SkillTrack() {
     );
   }
 
-  const progress = user.progress || {
-    currentStreak: 0,
-    totalXP: 0,
-    accuracy: 0,
-    skills: {
-      Arrays: 0,
-      Strings: 0,
-      "Linked Lists": 0,
-      Trees: 0,
-      "Dynamic Programming": 0,
-    },
-  };
+  const progress = user.progress || {};
+
+  const totalXP = progress.totalXP || 0;
+  const problemsSolved = progress.problemsSolved || 0;
+  const currentStreak = progress.currentStreak || 0;
+  const accuracy = progress.accuracy || 0;
 
   const progressStats = [
     {
       label: "Problem Solved",
-      value: `${progress.problemsSolved || 0}`,
+      value: problemsSolved,
     },
     {
       label: "Current Streak",
-      value: `${progress.currentStreak || 0} Days`,
+      value: `${currentStreak} Days`,
     },
     {
       label: "Total XP",
-      value: progress.totalXP || 0,
+      value: totalXP,
     },
     {
       label: "Accuracy",
-      value: `${progress.accuracy || 0}%`,
+      value: `${accuracy}%`,
     },
   ];
 
-  const weeklyCompleted = Math.min(progress.problemsSolved,10);
+  // Weekly goal display (temporary lifetime count)
+  const weeklyCompleted = Math.min(problemsSolved, 10);
 
-  const skills = Object.entries(progress.skills || {}).map(
-    ([name, percent]) => ({ name, percent })
+  const allSkills = {
+    Arrays: 0,
+    Strings: 0,
+    Stacks: 0,
+    "Linked Lists": 0,
+    Trees: 0,
+    "Dynamic Programming": 0,
+    Graphs: 0,
+    Heaps: 0,
+    ...(progress.skills || {}),
+  };
+
+  const skills = Object.entries(allSkills).map(
+    ([name, percent]) => ({
+      name,
+      percent: Math.min(100, Math.max(0, Number(percent) || 0)),
+    })
   );
 
   const strongAreas = skills
@@ -89,8 +98,6 @@ function SkillTrack() {
   const weakAreas = skills
     .filter((skill) => skill.percent < 40)
     .map((skill) => skill.name);
-
-  const totalXP = progress.totalXP || 0;
 
   const levelProgress = Math.min(
     (totalXP / 3000) * 100,
@@ -178,7 +185,9 @@ function SkillTrack() {
               <div className="goal-box">
                 <p>Solve 10 Problems</p>
 
-                <strong>{weeklyCompleted} / 10 Completed</strong>
+                <strong>
+                  {weeklyCompleted} / 10 Completed
+                </strong>
 
                 <div className="progress-bar goal-bar">
                   <span
@@ -202,21 +211,21 @@ function SkillTrack() {
 
               <div className="level-box">
                 <p className="level-name">
-                  {progress.totalXP >= 3000
+                  {totalXP >= 3000
                     ? "Algorithm Explorer"
                     : "Problem Solver"}
                 </p>
 
-                <strong>{progress.totalXP} / 3000 XP</strong>
+                <strong>{totalXP} / 3000 XP</strong>
 
                 <div className="progress-bar level-bar">
                   <span style={{ width: `${levelProgress}%` }} />
                 </div>
 
                 <p className="level-note">
-                  {progress.totalXP >= 3000
+                  {totalXP >= 3000
                     ? "Congratulations! You reached Algorithm Explorer 🚀"
-                    : `${3000 - progress.totalXP} XP more to reach Algorithm Explorer 🚀`}
+                    : `${3000 - totalXP} XP more to reach Algorithm Explorer 🚀`}
                 </p>
               </div>
             </div>

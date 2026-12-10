@@ -1,7 +1,7 @@
-
 import { useParams, Link } from "react-router-dom";
 import Compiler from "../Compiler";
 import "./ProblemDetails.css";
+import { getCurrentUser, updateUserProgress } from "../auth";
 
 
 // Problem details and test cases
@@ -9,6 +9,7 @@ const problems = {
   1: {
     title: "Two Sum",
     difficulty: "Easy",
+    topic: "Arrays",
     description:
       "Given an array of integers and a target, return the indices of two numbers whose sum equals the target. Assume exactly one solution exists.",
     input: "2 7 11 15\n9",
@@ -27,6 +28,7 @@ target = int(input())
   2: {
     title: "Valid Parentheses",
     difficulty: "Easy",
+    topic: "Stacks",
     description:
       "Given a string containing parentheses, brackets, and braces, determine whether every opening bracket has a matching closing bracket in the correct order. Print True or False.",
     input: "()[]{}",
@@ -44,6 +46,7 @@ target = int(input())
   3: {
     title: "Longest Substring Without Repeating Chars",
     difficulty: "Medium",
+    topic: "Strings",
     description:
       "Given a string, find the length of the longest substring that contains no repeated characters.",
     input: "abcabcbb",
@@ -61,6 +64,7 @@ target = int(input())
   4: {
     title: "Merge K Sorted Lists",
     difficulty: "Hard",
+    topic: "Linked Lists",
     description:
       "Given K sorted lists of integers, merge them into one sorted list and print the result. Input contains K on the first line, followed by K lines of space-separated integers.",
     input: "3\n1 4 5\n1 3 4\n2 6",
@@ -91,6 +95,7 @@ for i in range(k):
   5: {
     title: "Binary Tree Level Order Traversal",
     difficulty: "Medium",
+    topic: "Trees",
     description:
       "Given a binary tree represented by level-order values with no missing nodes, print its values level by level as a list of lists.",
     input: "1 2 3 4 5",
@@ -108,6 +113,7 @@ for i in range(k):
   6: {
     title: "Coin Change",
     difficulty: "Medium",
+    topic: "Dynamic Programming",
     description:
       "Given coin denominations and an amount, return the minimum number of coins needed to make that amount. Print -1 if it is impossible.",
     input: "1 2 5\n11",
@@ -126,6 +132,7 @@ amount = int(input())
   7: {
     title: "Word Ladder II",
     difficulty: "Hard",
+    topic: "Graphs",
     description:
       "Find all shortest transformation sequences from the beginning word to the ending word. Change one letter at a time, and every intermediate word must belong to the given word list. Print the list of shortest paths in sorted order.",
     input: "hit\ncog\nhot dot dog lot log cog",
@@ -151,6 +158,7 @@ wordList = input().split()
   8: {
     title: "Find Median from Data Stream",
     difficulty: "Hard",
+    topic: "Heaps",
     description:
       "Read integers one by one. After each integer, calculate the median of all numbers read so far. Print the medians as a list of numbers.",
     input: "5 15 1 3",
@@ -168,6 +176,7 @@ wordList = input().split()
   9: {
     title: "Climbing Stairs",
     difficulty: "Easy",
+    topic: "Dynamic Programming",
     description:
       "You are climbing a staircase with N steps. You can climb either one or two steps at a time. Print the total number of distinct ways to reach the top.",
     input: "4",
@@ -185,6 +194,7 @@ wordList = input().split()
   10: {
     title: "Maximum Subarray",
     difficulty: "Medium",
+    topic: "Arrays",
     description:
       "Given an integer array, find the contiguous subarray with the largest sum. Print that sum.",
     input: "-2 1 -3 4 -1 2 1 -5 4",
@@ -200,11 +210,89 @@ wordList = input().split()
   },
 };
 
+
 function ProblemDetails() {
   const { id } = useParams();
   const currentId = Number(id);
   const totalProblems = 10;
   const problem = problems[id];
+
+  const handleJudgeResult = (result) => {
+    if (!result || !result.verdict) return;
+
+    const accepted = result.verdict === "accepted";
+
+    updateUserProgress((oldProgress) => {
+      const progress = oldProgress || {};
+
+      const solvedProblems = progress.solvedProblems || [];
+      const topicSolved = progress.topicSolved || {};
+      const skills = progress.skills || {};
+
+      const totalSubmissions =
+        (progress.totalSubmissions || 0) + 1;
+
+      const acceptedSubmissions =
+        (progress.acceptedSubmissions || 0) +
+        (accepted ? 1 : 0);
+
+      // Award XP only for a newly solved problem
+      const alreadySolved = solvedProblems.includes(currentId);
+
+      let newXP = progress.totalXP || 0;
+      let newSolvedProblems = [...solvedProblems];
+      let newTopicSolved = { ...topicSolved };
+
+      if (accepted && !alreadySolved) {
+        const xpPoints = {
+          Easy: 50,
+          Medium: 100,
+          Hard: 150,
+        };
+
+        newXP += xpPoints[problem.difficulty] || 0;
+
+        newSolvedProblems.push(currentId);
+
+        newTopicSolved[problem.topic] =
+          (newTopicSolved[problem.topic] || 0) + 1;
+      }
+
+      // Calculate topic-wise skill percentages
+      const topicTotals = {};
+
+      Object.values(problems).forEach((item) => {
+        topicTotals[item.topic] =
+          (topicTotals[item.topic] || 0) + 1;
+      });
+
+      const updatedSkills = { ...skills };
+
+      Object.keys(topicTotals).forEach((topic) => {
+        updatedSkills[topic] = Math.round(
+          ((newTopicSolved[topic] || 0) /
+            topicTotals[topic]) *
+            100
+        );
+      });
+
+      const accuracy = Math.round(
+        (acceptedSubmissions / totalSubmissions) * 100
+      );
+
+      return {
+        ...progress,
+        problemsSolved: newSolvedProblems.length,
+        solvedProblems: newSolvedProblems,
+        totalXP: newXP,
+        totalSubmissions,
+        acceptedSubmissions,
+        accuracy,
+        topicSolved: newTopicSolved,
+        skills: updatedSkills,
+      };
+    });
+  };
 
   if (!problem) {
     return (
@@ -252,9 +340,10 @@ function ProblemDetails() {
       </div>
 
       <div className="details-layout">
-        {/* Left: Problem description */}
         <section className="details-panel description-panel">
-          <p className="section-label">// Problem Description</p>
+          <p className="section-label">
+            // Problem Description
+          </p>
 
           <h1>{problem.title}</h1>
 
@@ -262,7 +351,9 @@ function ProblemDetails() {
             {problem.difficulty}
           </span>
 
-          <p className="problem-description">{problem.description}</p>
+          <p className="problem-description">
+            {problem.description}
+          </p>
 
           <h3>Sample Input</h3>
           <pre>{problem.input}</pre>
@@ -281,9 +372,12 @@ function ProblemDetails() {
           ))}
         </section>
 
-        {/* Right: Existing OnlineCompiler widget */}
         <section className="details-panel editor-panel">
-          <Compiler />
+          <Compiler
+            starterCode={problem.starterCode}
+            testCases={problem.testCases}
+            onJudgeResult={handleJudgeResult}
+          />
         </section>
       </div>
     </main>

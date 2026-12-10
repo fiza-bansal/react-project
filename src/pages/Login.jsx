@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { loginUser } from "../auth";
 
-function Login({onLoginSuccess}) {
+function Login({ onLoginSuccess }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -11,58 +11,75 @@ function Login({onLoginSuccess}) {
 
   function handleLogin(e) {
     e.preventDefault();
+    setError("");
+
+    if (!email.trim() || !password) {
+      setError("Please enter your email and password.");
+      return;
+    }
 
     const result = loginUser(
       email.trim().toLowerCase(),
       password
     );
 
-    
-if (!result.success) {
-  setError(result.message);
-  return;
-}
+    if (!result.success) {
+      setError(result.message);
+      return;
+    }
 
-onLoginSuccess();
-navigate("/skill-track");
-
+    onLoginSuccess();
+    navigate("/skill-track");
   }
 
   return (
     <main className="page auth-page">
       <div className="auth-card">
-        <h1>Welcome Back</h1>
-        <p>Login to continue your AlgoArena journey.</p>
+        <div className="auth-icon">{"{ }"}</div>
 
-        <form onSubmit={handleLogin}>
-          <label>Email :</label>
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="Enter your email"
-            required
-          /><br></br><br></br>
+        <p className="auth-tag">WELCOME BACK</p>
 
-          <label>Password :</label>
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="Enter your password"
-            required
-          /><br></br><br></br>
+        <h1>Login to Algo Arena</h1>
+
+        <p className="auth-description">
+          Continue your coding journey and keep growing your skills.
+        </p>
+
+        <form onSubmit={handleLogin} noValidate>
+          <div className="auth-field">
+            <label htmlFor="email">Email Address</label>
+            <input
+              id="email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Enter your email"
+              autoComplete="email"
+            />
+          </div>
+
+          <div className="auth-field">
+            <label htmlFor="password">Password</label>
+            <input
+              id="password"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Enter your password"
+              autoComplete="current-password"
+            />
+          </div>
 
           {error && <p className="auth-error">{error}</p>}
 
-          <button className="button primary-button" type="submit">
-            Login
+          <button className="auth-submit" type="submit">
+            Login →
           </button>
         </form>
 
-        <p>
-          Don't have an account? <Link to="/signup"><button>Sign Up</button></Link>
-        </p>
+        <div className="auth-footer">
+          Don't have an account? <Link to="/signup">Create Account</Link>
+        </div>
       </div>
     </main>
   );
