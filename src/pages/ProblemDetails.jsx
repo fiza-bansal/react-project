@@ -321,7 +321,7 @@ function ProblemDetails() {
             className="button ghost-button"
             disabled={currentId <= 1}
             onClick={() => {
-              window.location.href = `/react-project/problems/${currentId - 1}`;
+              window.location.href = `/problems/${currentId - 1}`;
             }}
           >
             ← Previous
@@ -331,7 +331,7 @@ function ProblemDetails() {
             className="button primary-button"
             disabled={currentId >= totalProblems}
             onClick={() => {
-              window.location.href = `/react-project/problems/${currentId + 1}`;
+              window.location.href = `/problems/${currentId + 1}`;
             }}
           >
             Next →
