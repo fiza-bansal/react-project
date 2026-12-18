@@ -1,19 +1,34 @@
+
 import { Link } from "react-router-dom";
 
 const features = [
-  ["🧩", "Curated Problem Sets", "Hundreds of hand-picked coding challenges spanning arrays, graphs, DP, and more — organized by difficulty and topic."],
-  ["💬", "Ask & Answer", "Post your questions, get peer explanations, and help others grow. Upvoted answers surface the best solutions automatically."],
-  ["🏆", "Leaderboards & XP", "Earn points by solving problems, posting quality answers, and helping others. Compete weekly or track your personal growth."],
-  ["📚", "Learning Paths", "Follow structured paths curated by the community — from \"Crack the Coding Interview\" to \"Competitive Programming 101.\""],
-  ["🔍", "Solution Explorer", "Browse multiple approaches to every problem. Compare brute-force vs optimized, understand trade-offs, and learn patterns."],
-  ["🤝", "Mentorship Threads", "Tag experienced members for mentorship. Beginners find guidance; seniors build their teaching portfolio."],
+  [
+    "💻",
+    "Solve Coding Problems",
+    "Explore programming challenges across different topics and difficulty levels. Practice writing efficient solutions using the online compiler.",
+  ],
+  [
+    "🧪",
+    "Run Test Cases",
+    "Execute your code against test cases to check your output, identify errors, and improve your problem-solving skills.",
+  ],
+  [
+    "⚡",
+    "Quick Match",
+    "Challenge yourself with programming quizzes. Choose your preferred language, topic, and difficulty to test your knowledge.",
+  ],
+  [
+    "📈",
+    "Track Your Progress",
+    "Keep track of your learning journey. Your solved problems, quiz performance, and progress are recorded in Skill Track.",
+  ],
 ];
 
 const steps = [
-  ["01", "Create Your Profile", "Sign up for free, set your skill level, and pick the topics you want to master."],
-  ["02", "Pick a Challenge", "Browse curated problems by difficulty, topic, or trending questions from the community."],
-  ["03", "Solve & Share", "Write your solution, explain your approach, and post it for peer review and upvotes."],
-  ["04", "Earn & Level Up", "Gain XP, unlock badges, climb leaderboards, and build your public coding portfolio."],
+  ["01", "Create Your Account", "Sign up or log in to access your personal coding and learning space."],
+  ["02", "Choose a Challenge", "Select a coding problem or start a Quick Match quiz based on your interests."],
+  ["03", "Practice & Improve", "Write code, execute test cases, and attempt quizzes to strengthen your skills."],
+  ["04", "Track Your Growth", "Visit Skill Track to monitor your performance and see how far you have progressed."],
 ];
 
 function CodePreview() {
@@ -28,6 +43,7 @@ function CodePreview() {
         <span className="code-title">two_sum.py</span>
         <span className="code-tag">&#10003; Accepted</span>
       </div>
+
       <div className="code-body">
         <div>
           <span className="line-number">1</span>
@@ -68,9 +84,10 @@ function CodePreview() {
           <span className="comment"># Time: O(n) - Space: O(n)</span>
         </div>
       </div>
+
       <div className="code-footer">
-        <span>▲ 142 &nbsp; ▼ 3 &nbsp; · 18 comments</span>
-        <strong>&#10003; Best Answer</strong>
+        <span>✓ Test Cases Passed</span>
+        <strong>&#10003; Accepted</strong>
       </div>
     </div>
   );
@@ -79,41 +96,68 @@ function CodePreview() {
 function Home() {
   return (
     <main className="home-page">
+
+      {/* Hero Section */}
       <section className="hero-section">
         <div className="hero-inner">
           <div className="hero-copy">
             <div className="hero-badge">
-              <span className="badge-dot" /> Beta · Open to All Learners
+              <span className="badge-dot" /> Your Coding Journey Starts Here
             </div>
+
             <h1>
               Learn to Code.
               <br />
-              <span className="green-text">Solve</span> Real Problems.
+              <span className="green-text">Practice</span> with Purpose.
               <br />
-              <span className="blue-text">Grow</span> Together.
+              <span className="blue-text">Track</span> Your Growth.
             </h1>
+
             <p className="hero-sub">
-              Algo Arena is a collaborative coding community built for learners and developers. Ask questions, solve challenges, share solutions, and level up — together.
+              Algo Arena is a coding practice platform where you can solve
+              programming problems, execute test cases, play interactive
+              quizzes, and track your learning progress — all in one place.
             </p>
+
             <div className="hero-cta">
-              <Link className="button primary-button" to="/problems">Explore Problems &rarr;</Link>
-              <Link className="button ghost-button" to="/discussion">Join Discussion</Link>
+              <Link className="button primary-button" to="/problems">
+                Explore Problems &rarr;
+              </Link>
+
+              <Link className="button ghost-button" to="/battle">
+                Try Quick Match
+              </Link>
             </div>
+
             <div className="hero-stats">
-              <div><strong>12,000+</strong><span>Members</span></div>
-              <div><strong>3,400+</strong><span>Problems</span></div>
-              <div><strong>98,000+</strong><span>Solutions</span></div>
+              <div>
+                <strong>Code</strong>
+                <span>Practice Problems</span>
+              </div>
+              <div>
+                <strong>Quiz</strong>
+                <span>Test Your Knowledge</span>
+              </div>
+              <div>
+                <strong>Grow</strong>
+                <span>Track Progress</span>
+              </div>
             </div>
           </div>
+
           <CodePreview />
         </div>
       </section>
 
+      {/* Features Section */}
       <section className="features-section">
         <div className="content-container">
-          <p className="section-label">// What We Offer</p>
-          <h2 className="section-title">Everything You Need to Level Up</h2>
-          <p className="section-sub">A complete ecosystem for collaborative coding education.</p>
+          <p className="section-label">// What You Can Do</p>
+          <h2 className="section-title">Everything in One Arena</h2>
+          <p className="section-sub">
+            Practice, test your knowledge, and keep improving with every challenge.
+          </p>
+
           <div className="features-grid">
             {features.map(([icon, title, text]) => (
               <article className="feature-card" key={title}>
@@ -126,10 +170,12 @@ function Home() {
         </div>
       </section>
 
+      {/* How It Works Section */}
       <section className="how-section">
         <div className="content-container centered-content">
           <p className="section-label">// How It Works</p>
-          <h2 className="section-title">From Zero to Problem Solver in 4 Steps</h2>
+          <h2 className="section-title">Your Journey in 4 Simple Steps</h2>
+
           <div className="steps-grid">
             {steps.map(([number, title, text]) => (
               <article className="step-card" key={number}>
@@ -142,42 +188,57 @@ function Home() {
         </div>
       </section>
 
+      {/* Call to Action */}
       <section className="cta-section">
         <div className="cta-inner">
           <h2>Ready to Enter the Arena?</h2>
-          <p>Join thousands of learners sharpening their skills and building something together.</p>
+          <p>
+            Start solving problems, challenge yourself with quizzes,
+            and track every step of your progress.
+          </p>
+
           <div className="cta-buttons">
-            <Link className="button primary-button" to="/problems">Get Started - It's Free</Link>
-            <Link className="button ghost-button" to="/problems">Explore Problems</Link>
+            <Link className="button primary-button" to="/problems">
+              Get Started
+            </Link>
+
+            <Link className="button ghost-button" to="/battle">
+              Try Quick Match
+            </Link>
           </div>
         </div>
       </section>
 
+      {/* Footer */}
       <footer className="main-footer">
         <div className="content-container footer-content">
           <div>
             <Link className="nav-logo" to="/">
-              <span className="bracket">&#123;</span>Algo Arena<span className="bracket">&#125;</span>
+              <span className="bracket">&#123;</span>
+              Algo Arena
+              <span className="bracket">&#125;</span>
             </Link>
-            <p>Empowering the next generation of developers through collaborative problem solving.</p>
+
+            <p>
+              Your space to practice coding, test your knowledge,
+              and track your growth.
+            </p>
           </div>
+
           <div>
-            <h4>Contact Us</h4>
-            <p>Email: <a href="mailto:hello@algoarena.com">hello@algoarena.com</a></p>
-            <p>Support: <Link to="/discussion">Community Discord</Link></p>
-            <p>Location: India</p>
-          </div>
-          <div>
-            <h4>Follow Us</h4>
-            <p><a href="#">Twitter</a></p>
-            <p><a href="#">GitHub</a></p>
-            <p><a href="#">LinkedIn</a></p>
+            <h4>Explore</h4>
+            <p><Link to="/problems">Coding Problems</Link></p>
+            <p><Link to="/battle">Quick Match</Link></p>
+            <p><Link to="/skill-track">Skill Track</Link></p>
           </div>
         </div>
+
         <div className="footer-bottom">
-          © 2026 Algo Arena. Built for learners, by learners. <span>&#123; code · learn · conquer &#125;</span>
+          © 2026 Algo Arena. Built for learners, by learners.
+          <span>&#123; code · learn · conquer &#125;</span>
         </div>
       </footer>
+
     </main>
   );
 }

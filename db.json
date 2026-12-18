@@ -1,0 +1,1162 @@
+{
+  "problems": [
+    {
+      "id": 1,
+      "title": "Two Sum",
+      "difficulty": "Easy",
+      "topic": "Arrays",
+      "tags": [
+        "array",
+        "hashmap"
+      ],
+      "description": "Given an array of integers and a target, return the indices of two numbers whose sum equals the target. Assume exactly one solution exists.",
+      "input": "2 7 11 15\n9",
+      "output": "[0, 1]",
+      "starterCode": {
+        "python": "nums = list(map(int, input().split()))\ntarget = int(input())\n\n# Write your solution here",
+        "java": "import java.util.*;\npublic class Main {\n public static void main(String[] args) {\n  Scanner sc = new Scanner(System.in);\n  // Read the array and target, then print the answer\n }\n}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n // Read the array and target, then print the answer\n return 0;\n}",
+        "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split('\\n');\n// Read the array and target, then print the answer"
+      },
+      "testCases": [
+        {
+          "input": "2 7 11 15\n9",
+          "expected": "[0, 1]"
+        },
+        {
+          "input": "3 2 4\n6",
+          "expected": "[1, 2]"
+        },
+        {
+          "input": "3 3\n6",
+          "expected": "[0, 1]"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Valid Parentheses",
+      "difficulty": "Easy",
+      "topic": "Stacks",
+      "tags": [
+        "stack",
+        "string"
+      ],
+      "description": "Given a string containing parentheses, brackets, and braces, determine whether every opening bracket has a matching closing bracket in the correct order. Print true or false.",
+      "input": "()[]{}",
+      "output": "true",
+      "starterCode": {
+        "python": "s = input().strip()\n\n# Write your solution here",
+        "java": "import java.util.*;\npublic class Main {\n public static void main(String[] args) {\n  Scanner sc = new Scanner(System.in);\n  String s = sc.nextLine();\n  // Write your solution here\n }\n}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n string s; getline(cin, s);\n // Write your solution here\n return 0;\n}",
+        "javascript": "const fs = require('fs');\nconst s = fs.readFileSync(0, 'utf8').trim();\n// Write your solution here"
+      },
+      "testCases": [
+        {
+          "input": "()",
+          "expected": "true"
+        },
+        {
+          "input": "()[]{}",
+          "expected": "true"
+        },
+        {
+          "input": "(]",
+          "expected": "false"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Longest Substring Without Repeating Chars",
+      "difficulty": "Medium",
+      "topic": "Strings",
+      "tags": [
+        "sliding-window",
+        "string"
+      ],
+      "description": "Given a string, find the length of the longest substring that contains no repeated characters.",
+      "input": "abcabcbb",
+      "output": "3",
+      "starterCode": {
+        "python": "s = input().strip()\n\n# Write your solution here",
+        "java": "import java.util.*;\npublic class Main {\n public static void main(String[] args) {\n  Scanner sc = new Scanner(System.in);\n  String s = sc.nextLine();\n  // Write your solution here\n }\n}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n string s; getline(cin, s);\n // Write your solution here\n return 0;\n}",
+        "javascript": "const fs = require('fs');\nconst s = fs.readFileSync(0, 'utf8').trim();\n// Write your solution here"
+      },
+      "testCases": [
+        {
+          "input": "abcabcbb",
+          "expected": "3"
+        },
+        {
+          "input": "bbbbb",
+          "expected": "1"
+        },
+        {
+          "input": "pwwkew",
+          "expected": "3"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Merge K Sorted Lists",
+      "difficulty": "Hard",
+      "topic": "Linked Lists",
+      "tags": [
+        "heap",
+        "linked-list"
+      ],
+      "description": "Given K sorted lists of integers, merge them into one sorted list and print the result. Input contains K on the first line, followed by K lines of space-separated integers. Print the result as a JSON-style array.",
+      "input": "3\n1 4 5\n1 3 4\n2 6",
+      "output": "[1,1,2,3,4,4,5,6]",
+      "starterCode": {
+        "python": "k = int(input())\nlists = []\nfor i in range(k):\n    lists.append(list(map(int, input().split())))\n\n# Merge the lists and print the result",
+        "java": "import java.util.*;\npublic class Main {\n public static void main(String[] args) {\n  Scanner sc = new Scanner(System.in);\n  int k = Integer.parseInt(sc.nextLine());\n  // Read K lists, merge and print the result\n }\n}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n int k; cin >> k;\n // Read K lists, merge and print the result\n return 0;\n}",
+        "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split('\\n');\nconst k = Number(lines[0]);\n// Read K lists, merge and print the result"
+      },
+      "testCases": [
+        {
+          "input": "3\n1 4 5\n1 3 4\n2 6",
+          "expected": "[1,1,2,3,4,4,5,6]"
+        },
+        {
+          "input": "2\n1 2\n3 4",
+          "expected": "[1,2,3,4]"
+        },
+        {
+          "input": "2\n-3 0\n-2 5",
+          "expected": "[-3,-2,0,5]"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Binary Tree Level Order Traversal",
+      "difficulty": "Medium",
+      "topic": "Trees",
+      "tags": [
+        "tree",
+        "BFS"
+      ],
+      "description": "Given a binary tree represented by level-order values with no missing nodes, print its values level by level as a list of lists. Print the result in JSON-style format.",
+      "input": "1 2 3 4 5",
+      "output": "[[1],[2,3],[4,5]]",
+      "starterCode": {
+        "python": "values = list(map(int, input().split()))\n\n# Build the tree and print level-order traversal",
+        "java": "import java.util.*;\npublic class Main {\n public static void main(String[] args) {\n  Scanner sc = new Scanner(System.in);\n  // Read values, build the tree and print level-order traversal\n }\n}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n // Read values, build the tree and print level-order traversal\n return 0;\n}",
+        "javascript": "const fs = require('fs');\nconst values = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\n// Build the tree and print level-order traversal"
+      },
+      "testCases": [
+        {
+          "input": "1 2 3 4 5",
+          "expected": "[[1],[2,3],[4,5]]"
+        },
+        {
+          "input": "1 2 3",
+          "expected": "[[1],[2,3]]"
+        },
+        {
+          "input": "1",
+          "expected": "[[1]]"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Coin Change",
+      "difficulty": "Medium",
+      "topic": "Dynamic Programming",
+      "tags": [
+        "dp",
+        "bfs"
+      ],
+      "description": "Given coin denominations and an amount, return the minimum number of coins needed to make that amount. Print -1 if it is impossible.",
+      "input": "1 2 5\n11",
+      "output": "3",
+      "starterCode": {
+        "python": "coins = list(map(int, input().split()))\namount = int(input())\n\n# Find the minimum number of coins",
+        "java": "import java.util.*;\npublic class Main {\n public static void main(String[] args) {\n  Scanner sc = new Scanner(System.in);\n  // Read coins and amount, then find minimum coins\n }\n}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n // Read coins and amount, then find minimum coins\n return 0;\n}",
+        "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split('\\n');\n// Read coins and amount, then find minimum coins"
+      },
+      "testCases": [
+        {
+          "input": "1 2 5\n11",
+          "expected": "3"
+        },
+        {
+          "input": "2\n3",
+          "expected": "-1"
+        },
+        {
+          "input": "1\n0",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Word Ladder II",
+      "difficulty": "Hard",
+      "topic": "Graphs",
+      "tags": [
+        "graph",
+        "BFS"
+      ],
+      "description": "Find all shortest transformation sequences from the beginning word to the ending word. Change one letter at a time, and every intermediate word must belong to the given word list. Print all shortest paths in sorted order as JSON-style arrays.",
+      "input": "hit\ncog\nhot dot dog lot log cog",
+      "output": "[[\"hit\",\"hot\",\"dot\",\"dog\",\"cog\"],[\"hit\",\"hot\",\"lot\",\"log\",\"cog\"]]",
+      "starterCode": {
+        "python": "beginWord = input().strip()\nendWord = input().strip()\nwordList = input().split()\n\n# Find all shortest transformation paths\n# Sort the resulting paths before printing",
+        "java": "import java.util.*;\npublic class Main {\n public static void main(String[] args) {\n  Scanner sc = new Scanner(System.in);\n  String beginWord = sc.nextLine();\n  String endWord = sc.nextLine();\n  // Read word list and find all shortest paths\n }\n}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n string beginWord, endWord;\n getline(cin, beginWord);\n getline(cin, endWord);\n // Read word list and find all shortest paths\n return 0;\n}",
+        "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split('\\n');\nconst beginWord = lines[0];\nconst endWord = lines[1];\nconst wordList = lines[2].split(/\\s+/);\n// Find all shortest paths and print JSON"
+      },
+      "testCases": [
+        {
+          "input": "hit\ncog\nhot dot dog lot log cog",
+          "expected": "[[\"hit\",\"hot\",\"dot\",\"dog\",\"cog\"],[\"hit\",\"hot\",\"lot\",\"log\",\"cog\"]]"
+        },
+        {
+          "input": "a\nc\na b c",
+          "expected": "[[\"a\",\"c\"]]"
+        },
+        {
+          "input": "hit\ncog\nhot dot dog",
+          "expected": "[]"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Find Median from Data Stream",
+      "difficulty": "Hard",
+      "topic": "Heaps",
+      "tags": [
+        "heap",
+        "design"
+      ],
+      "description": "Read integers one by one. After each integer, calculate the median of all numbers read so far. Print the medians as a JSON-style array of numbers.",
+      "input": "5 15 1 3",
+      "output": "[5,10,5,4]",
+      "starterCode": {
+        "python": "nums = list(map(int, input().split()))\n\n# Calculate the median after each number",
+        "java": "import java.util.*;\npublic class Main {\n public static void main(String[] args) {\n  Scanner sc = new Scanner(System.in);\n  // Read numbers and calculate each running median\n }\n}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n // Read numbers and calculate each running median\n return 0;\n}",
+        "javascript": "const fs = require('fs');\nconst nums = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\n// Calculate each running median"
+      },
+      "testCases": [
+        {
+          "input": "5 15 1 3",
+          "expected": "[5,10,5,4]"
+        },
+        {
+          "input": "2 4 6",
+          "expected": "[2,3,4]"
+        },
+        {
+          "input": "1 2",
+          "expected": "[1,1.5]"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Climbing Stairs",
+      "difficulty": "Easy",
+      "topic": "Dynamic Programming",
+      "tags": [
+        "dp",
+        "math"
+      ],
+      "description": "You are climbing a staircase with N steps. You can climb either one or two steps at a time. Print the total number of distinct ways to reach the top.",
+      "input": "4",
+      "output": "5",
+      "starterCode": {
+        "python": "n = int(input())\n\n# Calculate the number of ways",
+        "java": "import java.util.*;\npublic class Main {\n public static void main(String[] args) {\n  Scanner sc = new Scanner(System.in);\n  int n = sc.nextInt();\n  // Calculate the number of ways\n }\n}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n int n; cin >> n;\n // Calculate the number of ways\n return 0;\n}",
+        "javascript": "const fs = require('fs');\nconst n = Number(fs.readFileSync(0, 'utf8').trim());\n// Calculate the number of ways"
+      },
+      "testCases": [
+        {
+          "input": "1",
+          "expected": "1"
+        },
+        {
+          "input": "2",
+          "expected": "2"
+        },
+        {
+          "input": "4",
+          "expected": "5"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Maximum Subarray",
+      "difficulty": "Medium",
+      "topic": "Arrays",
+      "tags": [
+        "array",
+        "dp"
+      ],
+      "description": "Given an integer array, find the contiguous subarray with the largest sum. Print that sum.",
+      "input": "-2 1 -3 4 -1 2 1 -5 4",
+      "output": "6",
+      "starterCode": {
+        "python": "nums = list(map(int, input().split()))\n\n# Find the maximum subarray sum",
+        "java": "import java.util.*;\npublic class Main {\n public static void main(String[] args) {\n  Scanner sc = new Scanner(System.in);\n  // Read the array and find the maximum subarray sum\n }\n}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n // Read the array and find the maximum subarray sum\n return 0;\n}",
+        "javascript": "const fs = require('fs');\nconst nums = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\n// Find the maximum subarray sum"
+      },
+      "testCases": [
+        {
+          "input": "-2 1 -3 4 -1 2 1 -5 4",
+          "expected": "6"
+        },
+        {
+          "input": "1",
+          "expected": "1"
+        },
+        {
+          "input": "5 4 -1 7 8",
+          "expected": "23"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Sum of N Numbers",
+      "difficulty": "Easy",
+      "topic": "Basic Programming",
+      "tags": [
+        "loops",
+        "arrays"
+      ],
+      "description": "Given N integers, calculate and print their sum.",
+      "input": "5\n1 2 3 4 5",
+      "output": "15",
+      "starterCode": {
+        "python": "n = int(input())\nnums = list(map(int, input().split()))\n# Calculate and print the sum",
+        "java": "import java.util.*;\npublic class Main {\n public static void main(String[] args) {\n  Scanner sc = new Scanner(System.in);\n  // Read N numbers and print their sum\n }\n}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n // Read N numbers and print their sum\n return 0;\n}",
+        "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split('\\n');\n// Calculate and print the sum"
+      },
+      "testCases": [
+        {
+          "input": "5\n1 2 3 4 5",
+          "expected": "15"
+        },
+        {
+          "input": "3\n10 20 30",
+          "expected": "60"
+        },
+        {
+          "input": "4\n-1 2 -3 4",
+          "expected": "2"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Factorial",
+      "difficulty": "Easy",
+      "topic": "Basic Programming",
+      "tags": [
+        "loops",
+        "math"
+      ],
+      "description": "Given a non-negative integer N, calculate and print N factorial.",
+      "input": "5",
+      "output": "120",
+      "starterCode": {
+        "python": "n = int(input())\n# Calculate and print factorial",
+        "java": "import java.util.*;\npublic class Main {\n public static void main(String[] args) {\n  Scanner sc = new Scanner(System.in);\n  // Calculate factorial\n }\n}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n // Calculate factorial\n return 0;\n}",
+        "javascript": "const fs = require('fs');\nconst n = Number(fs.readFileSync(0, 'utf8').trim());\n// Calculate factorial"
+      },
+      "testCases": [
+        {
+          "input": "5",
+          "expected": "120"
+        },
+        {
+          "input": "0",
+          "expected": "1"
+        },
+        {
+          "input": "3",
+          "expected": "6"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Prime Number",
+      "difficulty": "Easy",
+      "topic": "Mathematics",
+      "tags": [
+        "prime",
+        "math"
+      ],
+      "description": "Given an integer N, determine whether it is a prime number. Print true or false.",
+      "input": "7",
+      "output": "true",
+      "starterCode": {
+        "python": "n = int(input())\n# Check whether n is prime",
+        "java": "import java.util.*;\npublic class Main {\n public static void main(String[] args) {\n  Scanner sc = new Scanner(System.in);\n  // Check whether n is prime\n }\n}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n // Check whether n is prime\n return 0;\n}",
+        "javascript": "const fs = require('fs');\nconst n = Number(fs.readFileSync(0, 'utf8').trim());\n// Check whether n is prime"
+      },
+      "testCases": [
+        {
+          "input": "7",
+          "expected": "true"
+        },
+        {
+          "input": "10",
+          "expected": "false"
+        },
+        {
+          "input": "2",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "title": "Palindrome String",
+      "difficulty": "Easy",
+      "topic": "Strings",
+      "tags": [
+        "string",
+        "two-pointers"
+      ],
+      "description": "Given a string, determine whether it reads the same forward and backward. Treat uppercase and lowercase letters as different.",
+      "input": "madam",
+      "output": "true",
+      "starterCode": {
+        "python": "s = input().strip()\n# Check whether the string is a palindrome",
+        "java": "import java.util.*;\npublic class Main {\n public static void main(String[] args) {\n  Scanner sc = new Scanner(System.in);\n  String s = sc.nextLine();\n  // Check palindrome\n }\n}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n string s; getline(cin, s);\n // Check palindrome\n return 0;\n}",
+        "javascript": "const fs = require('fs');\nconst s = fs.readFileSync(0, 'utf8').trim();\n// Check palindrome"
+      },
+      "testCases": [
+        {
+          "input": "madam",
+          "expected": "true"
+        },
+        {
+          "input": "hello",
+          "expected": "false"
+        },
+        {
+          "input": "level",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "title": "Valid Anagram",
+      "difficulty": "Easy",
+      "topic": "Strings",
+      "tags": [
+        "string",
+        "hashmap"
+      ],
+      "description": "Given two lowercase strings, determine whether one is an anagram of the other. Print true or false.",
+      "input": "listen\nsilent",
+      "output": "true",
+      "starterCode": {
+        "python": "s1 = input().strip()\ns2 = input().strip()\n# Check whether the strings are anagrams",
+        "java": "import java.util.*;\npublic class Main {\n public static void main(String[] args) {\n  Scanner sc = new Scanner(System.in);\n  String s1 = sc.nextLine();\n  String s2 = sc.nextLine();\n  // Check anagram\n }\n}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n string s1, s2; cin >> s1 >> s2;\n // Check anagram\n return 0;\n}",
+        "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split('\\n');\n// Check whether the strings are anagrams"
+      },
+      "testCases": [
+        {
+          "input": "listen\nsilent",
+          "expected": "true"
+        },
+        {
+          "input": "hello\nworld",
+          "expected": "false"
+        },
+        {
+          "input": "anagram\nnagaram",
+          "expected": "true"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "title": "First Non-Repeating Character",
+      "difficulty": "Medium",
+      "topic": "Strings",
+      "tags": [
+        "string",
+        "hashmap"
+      ],
+      "description": "Given a lowercase string, find the first character that appears only once. Print its zero-based index, or -1 if no such character exists.",
+      "input": "leetcode",
+      "output": "0",
+      "starterCode": {
+        "python": "s = input().strip()\n# Find the first non-repeating character index",
+        "java": "import java.util.*;\npublic class Main {\n public static void main(String[] args) {\n  Scanner sc = new Scanner(System.in);\n  String s = sc.nextLine();\n  // Find the first unique character index\n }\n}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n string s; cin >> s;\n // Find the first unique character index\n return 0;\n}",
+        "javascript": "const fs = require('fs');\nconst s = fs.readFileSync(0, 'utf8').trim();\n// Find the first unique character index"
+      },
+      "testCases": [
+        {
+          "input": "leetcode",
+          "expected": "0"
+        },
+        {
+          "input": "loveleetcode",
+          "expected": "2"
+        },
+        {
+          "input": "aabb",
+          "expected": "-1"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "title": "Binary Search",
+      "difficulty": "Easy",
+      "topic": "Searching and Sorting",
+      "tags": [
+        "binary-search",
+        "array"
+      ],
+      "description": "Given a sorted array and a target value, return the zero-based index of the target. Print -1 if it is not present.",
+      "input": "5\n1 3 5 7 9\n7",
+      "output": "3",
+      "starterCode": {
+        "python": "n = int(input())\nnums = list(map(int, input().split()))\ntarget = int(input())\n# Implement binary search",
+        "java": "import java.util.*;\npublic class Main {\n public static void main(String[] args) {\n  Scanner sc = new Scanner(System.in);\n  // Read array and target, implement binary search\n }\n}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n // Read array and target, implement binary search\n return 0;\n}",
+        "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split('\\n');\n// Read array and target, implement binary search"
+      },
+      "testCases": [
+        {
+          "input": "5\n1 3 5 7 9\n7",
+          "expected": "3"
+        },
+        {
+          "input": "5\n1 3 5 7 9\n4",
+          "expected": "-1"
+        },
+        {
+          "input": "1\n8\n8",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "title": "Sort an Array",
+      "difficulty": "Easy",
+      "topic": "Searching and Sorting",
+      "tags": [
+        "sorting",
+        "array"
+      ],
+      "description": "Given N integers, sort them in ascending order and print the sorted values separated by spaces.",
+      "input": "5\n5 2 8 1 3",
+      "output": "1 2 3 5 8",
+      "starterCode": {
+        "python": "n = int(input())\nnums = list(map(int, input().split()))\n# Sort and print the array",
+        "java": "import java.util.*;\npublic class Main {\n public static void main(String[] args) {\n  Scanner sc = new Scanner(System.in);\n  // Read, sort and print the array\n }\n}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n // Read, sort and print the array\n return 0;\n}",
+        "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split('\\n');\n// Sort and print the array"
+      },
+      "testCases": [
+        {
+          "input": "5\n5 2 8 1 3",
+          "expected": "1 2 3 5 8"
+        },
+        {
+          "input": "4\n4 3 2 1",
+          "expected": "1 2 3 4"
+        },
+        {
+          "input": "3\n-1 0 -5",
+          "expected": "-5 -1 0"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "title": "Rotate Array",
+      "difficulty": "Medium",
+      "topic": "Arrays",
+      "tags": [
+        "array",
+        "rotation"
+      ],
+      "description": "Given an array and an integer K, rotate the array to the right by K positions. Print the resulting array separated by spaces.",
+      "input": "5\n1 2 3 4 5\n2",
+      "output": "4 5 1 2 3",
+      "starterCode": {
+        "python": "n = int(input())\nnums = list(map(int, input().split()))\nk = int(input())\n# Rotate the array and print it",
+        "java": "import java.util.*;\npublic class Main {\n public static void main(String[] args) {\n  Scanner sc = new Scanner(System.in);\n  // Read array and K, rotate and print\n }\n}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n // Read array and K, rotate and print\n return 0;\n}",
+        "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split('\\n');\n// Read array and K, rotate and print"
+      },
+      "testCases": [
+        {
+          "input": "5\n1 2 3 4 5\n2",
+          "expected": "4 5 1 2 3"
+        },
+        {
+          "input": "3\n1 2 3\n1",
+          "expected": "3 1 2"
+        },
+        {
+          "input": "4\n1 2 3 4\n4",
+          "expected": "1 2 3 4"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "title": "Greatest Common Divisor",
+      "difficulty": "Easy",
+      "topic": "Mathematics",
+      "tags": [
+        "math",
+        "euclidean-algorithm"
+      ],
+      "description": "Given two non-negative integers, find and print their greatest common divisor.",
+      "input": "12 18",
+      "output": "6",
+      "starterCode": {
+        "python": "a, b = map(int, input().split())\n# Find the greatest common divisor",
+        "java": "import java.util.*;\npublic class Main {\n public static void main(String[] args) {\n  Scanner sc = new Scanner(System.in);\n  // Find the greatest common divisor\n }\n}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n // Find the greatest common divisor\n return 0;\n}",
+        "javascript": "const fs = require('fs');\nconst [a, b] = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\n// Find the greatest common divisor"
+      },
+      "testCases": [
+        {
+          "input": "12 18",
+          "expected": "6"
+        },
+        {
+          "input": "7 13",
+          "expected": "1"
+        },
+        {
+          "input": "20 0",
+          "expected": "20"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "title": "Fibonacci Number",
+      "difficulty": "Easy",
+      "topic": "Mathematics",
+      "tags": [
+        "fibonacci",
+        "recursion",
+        "dp"
+      ],
+      "description": "Given a non-negative integer N, print the Nth Fibonacci number. The sequence starts with F(0) = 0 and F(1) = 1.",
+      "input": "6",
+      "output": "8",
+      "starterCode": {
+        "python": "n = int(input())\n# Calculate the Nth Fibonacci number",
+        "java": "import java.util.*;\npublic class Main {\n public static void main(String[] args) {\n  Scanner sc = new Scanner(System.in);\n  int n = sc.nextInt();\n  // Calculate Fibonacci number\n }\n}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n int n; cin >> n;\n // Calculate Fibonacci number\n return 0;\n}",
+        "javascript": "const fs = require('fs');\nconst n = Number(fs.readFileSync(0, 'utf8').trim());\n// Calculate Fibonacci number"
+      },
+      "testCases": [
+        {
+          "input": "6",
+          "expected": "8"
+        },
+        {
+          "input": "0",
+          "expected": "0"
+        },
+        {
+          "input": "10",
+          "expected": "55"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "title": "Reverse Linked List",
+      "difficulty": "Easy",
+      "topic": "Linked Lists",
+      "tags": [
+        "linked-list",
+        "pointers"
+      ],
+      "description": "Given a linked list represented as space-separated integers, reverse its order and print the resulting values separated by spaces.",
+      "input": "1 2 3 4 5",
+      "output": "5 4 3 2 1",
+      "starterCode": {
+        "python": "nums = list(map(int, input().split()))\n# Reverse the list and print it",
+        "java": "import java.util.*;\npublic class Main {\n public static void main(String[] args) {\n  Scanner sc = new Scanner(System.in);\n  // Read values, reverse them and print\n }\n}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n // Read values, reverse them and print\n return 0;\n}",
+        "javascript": "const fs = require('fs');\nconst nums = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\n// Reverse the values and print"
+      },
+      "testCases": [
+        {
+          "input": "1 2 3 4 5",
+          "expected": "5 4 3 2 1"
+        },
+        {
+          "input": "1",
+          "expected": "1"
+        },
+        {
+          "input": "10 20 30",
+          "expected": "30 20 10"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "title": "Middle of Linked List",
+      "difficulty": "Easy",
+      "topic": "Linked Lists",
+      "tags": [
+        "linked-list",
+        "two-pointers"
+      ],
+      "description": "Given a linked list represented as space-separated integers, print the middle element. If there are two middle elements, print the second one.",
+      "input": "1 2 3 4 5",
+      "output": "3",
+      "starterCode": {
+        "python": "nums = list(map(int, input().split()))\n# Find and print the middle element",
+        "java": "import java.util.*;\npublic class Main {\n public static void main(String[] args) {\n  Scanner sc = new Scanner(System.in);\n  // Find and print the middle element\n }\n}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n // Find and print the middle element\n return 0;\n}",
+        "javascript": "const fs = require('fs');\nconst nums = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\n// Find and print the middle element"
+      },
+      "testCases": [
+        {
+          "input": "1 2 3 4 5",
+          "expected": "3"
+        },
+        {
+          "input": "1 2 3 4 5 6",
+          "expected": "4"
+        },
+        {
+          "input": "7",
+          "expected": "7"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "title": "Queue Operations",
+      "difficulty": "Medium",
+      "topic": "Stacks and Queues",
+      "tags": [
+        "queue",
+        "data-structures"
+      ],
+      "description": "Process queue commands. ENQUEUE x inserts x, DEQUEUE removes the front element, and FRONT prints the front element. Print the result of each FRONT command. DEQUEUE and FRONT are only issued when the queue is non-empty.",
+      "input": "6\nENQUEUE 10\nENQUEUE 20\nFRONT\nDEQUEUE\nFRONT\nDEQUEUE",
+      "output": "10\n20",
+      "starterCode": {
+        "python": "n = int(input())\ncommands = [input().split() for _ in range(n)]\n# Process the queue commands",
+        "java": "import java.util.*;\npublic class Main {\n public static void main(String[] args) {\n  Scanner sc = new Scanner(System.in);\n  // Process queue commands and print FRONT results\n }\n}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n // Process queue commands and print FRONT results\n return 0;\n}",
+        "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split('\\n');\n// Process queue commands and print FRONT results"
+      },
+      "testCases": [
+        {
+          "input": "6\nENQUEUE 10\nENQUEUE 20\nFRONT\nDEQUEUE\nFRONT\nDEQUEUE",
+          "expected": "10\n20"
+        },
+        {
+          "input": "4\nENQUEUE 5\nFRONT\nENQUEUE 8\nFRONT",
+          "expected": "5\n5"
+        },
+        {
+          "input": "5\nENQUEUE 1\nDEQUEUE\nENQUEUE 2\nENQUEUE 3\nFRONT",
+          "expected": "2"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "title": "Next Greater Element",
+      "difficulty": "Medium",
+      "topic": "Stacks and Queues",
+      "tags": [
+        "stack",
+        "array"
+      ],
+      "description": "For every element in an array, find the first greater element to its right. Print -1 if no greater element exists. Separate results with spaces.",
+      "input": "4\n4 5 2 25",
+      "output": "5 25 25 -1",
+      "starterCode": {
+        "python": "n = int(input())\nnums = list(map(int, input().split()))\n# Find the next greater element for each value",
+        "java": "import java.util.*;\npublic class Main {\n public static void main(String[] args) {\n  Scanner sc = new Scanner(System.in);\n  // Find next greater elements\n }\n}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n // Find next greater elements\n return 0;\n}",
+        "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split('\\n');\n// Find next greater elements"
+      },
+      "testCases": [
+        {
+          "input": "4\n4 5 2 25",
+          "expected": "5 25 25 -1"
+        },
+        {
+          "input": "4\n13 7 6 12",
+          "expected": "-1 12 12 -1"
+        },
+        {
+          "input": "3\n1 2 3",
+          "expected": "2 3 -1"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "title": "Maximum Depth of Binary Tree",
+      "difficulty": "Easy",
+      "topic": "Trees",
+      "tags": [
+        "tree",
+        "DFS"
+      ],
+      "description": "A binary tree is represented by level-order values with no missing nodes. Find and print the maximum depth of the tree. A single-node tree has depth 1.",
+      "input": "1 2 3 4 5",
+      "output": "3",
+      "starterCode": {
+        "python": "values = list(map(int, input().split()))\n# Build the tree and find its maximum depth",
+        "java": "import java.util.*;\npublic class Main {\n public static void main(String[] args) {\n  Scanner sc = new Scanner(System.in);\n  // Build the tree and find maximum depth\n }\n}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n // Build the tree and find maximum depth\n return 0;\n}",
+        "javascript": "const fs = require('fs');\nconst values = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\n// Build the tree and find maximum depth"
+      },
+      "testCases": [
+        {
+          "input": "1 2 3 4 5",
+          "expected": "3"
+        },
+        {
+          "input": "1 2 3",
+          "expected": "2"
+        },
+        {
+          "input": "1",
+          "expected": "1"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "title": "Number of Islands",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "tags": [
+        "graph",
+        "DFS",
+        "BFS"
+      ],
+      "description": "Given a grid of 0s and 1s, count the number of islands. An island is a group of horizontally or vertically connected 1s. The first line contains rows and columns, followed by the grid.",
+      "input": "3 3\n1 1 0\n0 1 0\n1 0 1",
+      "output": "3",
+      "starterCode": {
+        "python": "rows, cols = map(int, input().split())\ngrid = [list(map(int, input().split())) for _ in range(rows)]\n# Count the number of islands",
+        "java": "import java.util.*;\npublic class Main {\n public static void main(String[] args) {\n  Scanner sc = new Scanner(System.in);\n  // Read grid and count islands\n }\n}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n // Read grid and count islands\n return 0;\n}",
+        "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split('\\n');\n// Read grid and count islands"
+      },
+      "testCases": [
+        {
+          "input": "3 3\n1 1 0\n0 1 0\n1 0 1",
+          "expected": "3"
+        },
+        {
+          "input": "2 2\n1 1\n1 1",
+          "expected": "1"
+        },
+        {
+          "input": "2 3\n0 0 0\n0 0 0",
+          "expected": "0"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "title": "Graph Breadth First Search",
+      "difficulty": "Medium",
+      "topic": "Graphs",
+      "tags": [
+        "graph",
+        "BFS"
+      ],
+      "description": "Given an undirected graph with vertices numbered from 0 to N-1, perform BFS starting from the given source vertex. Visit adjacent vertices in ascending order and print the traversal separated by spaces. The first line contains N and M, followed by M edges, then the source vertex.",
+      "input": "5 4\n0 1\n0 2\n1 3\n2 4\n0",
+      "output": "0 1 2 3 4",
+      "starterCode": {
+        "python": "n, m = map(int, input().split())\nedges = [tuple(map(int, input().split())) for _ in range(m)]\nsource = int(input())\n# Perform BFS and print traversal",
+        "java": "import java.util.*;\npublic class Main {\n public static void main(String[] args) {\n  Scanner sc = new Scanner(System.in);\n  // Read graph and perform BFS\n }\n}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n // Read graph and perform BFS\n return 0;\n}",
+        "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split('\\n');\n// Read graph and perform BFS"
+      },
+      "testCases": [
+        {
+          "input": "5 4\n0 1\n0 2\n1 3\n2 4\n0",
+          "expected": "0 1 2 3 4"
+        },
+        {
+          "input": "4 3\n0 1\n1 2\n2 3\n0",
+          "expected": "0 1 2 3"
+        },
+        {
+          "input": "3 1\n0 1\n2",
+          "expected": "2"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "title": "House Robber",
+      "difficulty": "Medium",
+      "topic": "Dynamic Programming",
+      "tags": [
+        "dp",
+        "array"
+      ],
+      "description": "A robber cannot rob two adjacent houses. Given the money in each house, find the maximum amount that can be robbed without robbing adjacent houses.",
+      "input": "4\n2 7 9 3",
+      "output": "11",
+      "starterCode": {
+        "python": "n = int(input())\nnums = list(map(int, input().split()))\n# Find the maximum non-adjacent sum",
+        "java": "import java.util.*;\npublic class Main {\n public static void main(String[] args) {\n  Scanner sc = new Scanner(System.in);\n  // Find maximum money without robbing adjacent houses\n }\n}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n // Find maximum money without robbing adjacent houses\n return 0;\n}",
+        "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split('\\n');\n// Find maximum non-adjacent sum"
+      },
+      "testCases": [
+        {
+          "input": "4\n2 7 9 3",
+          "expected": "11"
+        },
+        {
+          "input": "5\n2 1 1 2 6",
+          "expected": "9"
+        },
+        {
+          "input": "3\n5 1 1",
+          "expected": "6"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "title": "Longest Increasing Subsequence",
+      "difficulty": "Medium",
+      "topic": "Dynamic Programming",
+      "tags": [
+        "dp",
+        "binary-search"
+      ],
+      "description": "Given an integer array, find the length of the longest strictly increasing subsequence.",
+      "input": "8\n10 9 2 5 3 7 101 18",
+      "output": "4",
+      "starterCode": {
+        "python": "n = int(input())\nnums = list(map(int, input().split()))\n# Find the longest increasing subsequence length",
+        "java": "import java.util.*;\npublic class Main {\n public static void main(String[] args) {\n  Scanner sc = new Scanner(System.in);\n  // Find LIS length\n }\n}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n // Find LIS length\n return 0;\n}",
+        "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split('\\n');\n// Find LIS length"
+      },
+      "testCases": [
+        {
+          "input": "8\n10 9 2 5 3 7 101 18",
+          "expected": "4"
+        },
+        {
+          "input": "4\n0 1 0 3",
+          "expected": "3"
+        },
+        {
+          "input": "5\n5 4 3 2 1",
+          "expected": "1"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "title": "Matrix Diagonal Sum",
+      "difficulty": "Easy",
+      "topic": "Basic Programming",
+      "tags": [
+        "matrix",
+        "arrays"
+      ],
+      "description": "Given an N by N matrix, calculate the sum of its primary and secondary diagonals. Count the center element only once when N is odd.",
+      "input": "3\n1 2 3\n4 5 6\n7 8 9",
+      "output": "25",
+      "starterCode": {
+        "python": "n = int(input())\nmatrix = [list(map(int, input().split())) for _ in range(n)]\n# Calculate the diagonal sum",
+        "java": "import java.util.*;\npublic class Main {\n public static void main(String[] args) {\n  Scanner sc = new Scanner(System.in);\n  // Read matrix and calculate diagonal sum\n }\n}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n // Read matrix and calculate diagonal sum\n return 0;\n}",
+        "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split('\\n');\n// Read matrix and calculate diagonal sum"
+      },
+      "testCases": [
+        {
+          "input": "3\n1 2 3\n4 5 6\n7 8 9",
+          "expected": "25"
+        },
+        {
+          "input": "2\n1 2\n3 4",
+          "expected": "10"
+        },
+        {
+          "input": "1\n8",
+          "expected": "8"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "title": "Product of Array Except Self",
+      "difficulty": "Medium",
+      "topic": "Arrays",
+      "tags": [
+        "array",
+        "prefix-product"
+      ],
+      "description": "Given an array of integers, return an array where each position contains the product of all other elements. Do not use division. Print the result separated by spaces.",
+      "input": "4\n1 2 3 4",
+      "output": "24 12 8 6",
+      "starterCode": {
+        "python": "n = int(input())\nnums = list(map(int, input().split()))\n# Calculate products except self and print them",
+        "java": "import java.util.*;\npublic class Main {\n public static void main(String[] args) {\n  Scanner sc = new Scanner(System.in);\n  // Calculate products except self and print them\n }\n}",
+        "cpp": "#include <bits/stdc++.h>\nusing namespace std;\nint main() {\n // Calculate products except self and print them\n return 0;\n}",
+        "javascript": "const fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split('\\n');\n// Calculate products except self and print them"
+      },
+      "testCases": [
+        {
+          "input": "4\n1 2 3 4",
+          "expected": "24 12 8 6"
+        },
+        {
+          "input": "3\n2 3 4",
+          "expected": "12 8 6"
+        },
+        {
+          "input": "4\n1 0 3 4",
+          "expected": "0 12 0 0"
+        }
+      ]
+    },
+    {
+      "title": "Product Over Sum Pairs",
+      "difficulty": "Easy",
+      "topic": "Arrays",
+      "tags": [
+        "arrays",
+        "math"
+      ],
+      "description": "Given an array of integers, count the number of adjacent pairs whose product is strictly greater than their sum.\n\nFormally, count how many indices $i$ (where $0 \\le i < n - 1$) satisfy:\n`arr[i] * arr[i + 1] > arr[i] + arr[i + 1]`\n\n### Input Format\n- The first line contains an integer $n$, the number of elements in the array.\n- The second line contains $n$ space-separated integers representing the array elements.\n\n### Output Format\n- Print a single integer representing the count of valid adjacent pairs.\n\n### Constraints\n- $2 \\le n \\le 10^5$\n- $-10^4 \\le arr[i] \\le 10^4$",
+      "input": "5\n3 2 1 4 5",
+      "output": "2",
+      "starterCode": {
+        "python": "import sys\n\ndef count_product_over_sum_pairs(n, arr):\n    # TODO: Count adjacent pairs where arr[i] * arr[i+1] > arr[i] + arr[i+1]\n    return 0\n\ndef main():\n    input_data = sys.stdin.read().split()\n    if not input_data:\n        return\n    n = int(input_data[0])\n    arr = [int(x) for x in input_data[1:n+1]]\n    print(count_product_over_sum_pairs(n, arr))\n\nif __name__ == '__main__':\n    main()",
+        "java": "import java.util.Scanner;\n\npublic class Main {\n    public static int countProductOverSumPairs(int n, int[] arr) {\n        // TODO: Count adjacent pairs where arr[i] * arr[i+1] > arr[i] + arr[i+1]\n        return 0;\n    }\n\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        if (!scanner.hasNextInt()) return;\n        int n = scanner.nextInt();\n        int[] arr = new int[n];\n        for (int i = 0; i < n; i++) {\n            arr[i] = scanner.nextInt();\n        }\n        System.out.println(countProductOverSumPairs(n, arr));\n    }\n}",
+        "cpp": "#include <iostream>\n#include <vector>\n\nusing namespace std;\n\nint countProductOverSumPairs(int n, const vector<int>& arr) {\n    // TODO: Count adjacent pairs where arr[i] * arr[i+1] > arr[i] + arr[i+1]\n    return 0;\n}\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    int n;\n    if (!(cin >> n)) return 0;\n    vector<int> arr(n);\n    for (int i = 0; i < n; i++) {\n        cin >> arr[i];\n    }\n    cout << countProductOverSumPairs(n, arr) << \"\\n\";\n    return 0;\n}",
+        "javascript": "const fs = require('fs');\n\nfunction countProductOverSumPairs(n, arr) {\n    // TODO: Count adjacent pairs where arr[i] * arr[i+1] > arr[i] + arr[i+1]\n    return 0;\n}\n\nfunction main() {\n    const tokens = fs.readFileSync(0, 'utf8').trim().split(/\\s+/);\n    if (tokens.length === 0 || tokens[0] === '') return;\n    const n = parseInt(tokens[0], 10);\n    const arr = [];\n    for (let i = 0; i < n; i++) {\n        arr.push(parseInt(tokens[1 + i], 10));\n    }\n    console.log(countProductOverSumPairs(n, arr));\n}\n\nmain();"
+      },
+      "testCases": [
+        {
+          "input": "5\n3 2 1 4 5",
+          "expected": "2"
+        },
+        {
+          "input": "4\n2 2 0 5",
+          "expected": "0"
+        },
+        {
+          "input": "2\n-3 -2",
+          "expected": "1"
+        }
+      ],
+      "id": 33
+    },
+    {
+      "title": "Count Isolated Vertices",
+      "difficulty": "Easy",
+      "topic": "Graphs",
+      "tags": [
+        "graphs",
+        "degree",
+        "hash-table"
+      ],
+      "description": "You are given an undirected graph with V vertices labeled from 0 to V - 1 and E edges. An isolated vertex is a vertex that has no incident edges (its degree is 0).\n\nYour task is to determine the total number of isolated vertices in the graph.\n\nInput Format:\n- The first line contains two space-separated integers V and E, representing the number of vertices and the number of edges, respectively.\n- The following E lines each contain two space-separated integers u and v, representing an undirected edge between vertex u and vertex v.\n\nOutput Format:\n- Print a single integer denoting the number of isolated vertices.\n\nConstraints:\n- 1 <= V <= 100,000\n- 0 <= E <= 200,000\n- 0 <= u, v < V\n- The graph may contain self-loops or multiple edges between the same pair of vertices. Any incident edge (even a self-loop) means the vertex is not isolated.",
+      "input": "5 2\n0 1\n1 2",
+      "output": "2",
+      "starterCode": {
+        "python": "import sys\n\ndef main():\n    input_data = sys.stdin.read().split()\n    if not input_data:\n        return\n    \n    v = int(input_data[0])\n    e = int(input_data[1])\n    \n    # TODO: Process edges and count vertices with degree 0\n    \nif __name__ == '__main__':\n    main()",
+        "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        String line = br.readLine();\n        if (line == null || line.trim().isEmpty()) return;\n        \n        StringTokenizer st = new StringTokenizer(line);\n        int v = Integer.parseInt(st.nextToken());\n        int e = Integer.parseInt(st.nextToken());\n        \n        // TODO: Process edges and count vertices with degree 0\n    }\n}",
+        "cpp": "#include <iostream>\n#include <vector>\n\nusing namespace std;\n\nint main() {\n    ios_base::sync_with_stdio(false);\n    cin.tie(NULL);\n    \n    int v, e;\n    if (!(cin >> v >> e)) return 0;\n    \n    // TODO: Process edges and count vertices with degree 0\n    \n    return 0;\n}",
+        "javascript": "const fs = require('fs');\n\nfunction main() {\n    const input = fs.readFileSync(0, 'utf8').trim().split(/\\s+/);\n    if (input.length < 2 || input[0] === '') return;\n    \n    const v = parseInt(input[0], 10);\n    const e = parseInt(input[1], 10);\n    \n    // TODO: Process edges and count vertices with degree 0\n}\n\nmain();"
+      },
+      "testCases": [
+        {
+          "input": "5 2\n0 1\n1 2",
+          "expected": "2"
+        },
+        {
+          "input": "4 0",
+          "expected": "4"
+        },
+        {
+          "input": "3 3\n0 1\n1 2\n2 0",
+          "expected": "0"
+        }
+      ],
+      "id": 34
+    },
+    {
+      "title": "First Minimum to Last Maximum Distance",
+      "difficulty": "Easy",
+      "topic": "Arrays",
+      "tags": [
+        "arrays",
+        "linear-scan"
+      ],
+      "description": "Given an integer array of length N, find the 0-based index of the first occurrence of the minimum value in the array and the 0-based index of the last occurrence of the maximum value in the array. Return the absolute difference between these two indices.\n\nInput Format:\n- The first line contains a single integer N (1 <= N <= 100000), the size of the array.\n- The second line contains N space-separated integers A[0], A[1], ..., A[N-1].\n\nOutput Format:\n- Print a single integer representing |firstMinIndex - lastMaxIndex|.\n\nConstraints and Assumptions:\n- 1 <= N <= 100000\n- -10^9 <= A[i] <= 10^9\n- All elements fit within a standard 32-bit signed integer.\n- If all elements are equal, the minimum and maximum values are the same, so firstMinIndex is 0 and lastMaxIndex is N - 1.",
+      "input": "6\n3 1 5 1 5 2",
+      "output": "3",
+      "starterCode": {
+        "python": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    if not data:\n        return\n    n = int(data[0])\n    arr = [int(x) for x in data[1:1 + n]]\n    # TODO: Find the index of the first minimum and the index of the last maximum, then print their absolute difference.\n\nif __name__ == \"__main__\":\n    main()",
+        "java": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) {\n            return;\n        }\n        int n = sc.nextInt();\n        int[] arr = new int[n];\n        for (int i = 0; i < n; i++) {\n            arr[i] = sc.nextInt();\n        }\n        // TODO: Find the index of the first minimum and the index of the last maximum, then print their absolute difference.\n        sc.close();\n    }\n}",
+        "cpp": "#include <iostream>\n#include <vector>\n#include <cmath>\n\nint main() {\n    std::ios::sync_with_stdio(false);\n    std::cin.tie(nullptr);\n    int n;\n    if (!(std::cin >> n)) {\n        return 0;\n    }\n    std::vector<int> arr(n);\n    for (int i = 0; i < n; ++i) {\n        std::cin >> arr[i];\n    }\n    // TODO: Find the index of the first minimum and the index of the last maximum, then print their absolute difference.\n    return 0;\n}",
+        "javascript": "const fs = require('fs');\n\nfunction main() {\n    const input = fs.readFileSync(0, 'utf8').trim().split(/\\s+/);\n    if (input.length === 0 || input[0] === '') {\n        return;\n    }\n    const n = parseInt(input[0], 10);\n    const arr = [];\n    for (let i = 1; i <= n; i++) {\n        arr.push(parseInt(input[i], 10));\n    }\n    // TODO: Find the index of the first minimum and the index of the last maximum, then print their absolute difference.\n}\n\nmain();"
+      },
+      "testCases": [
+        {
+          "input": "6\n3 1 5 1 5 2",
+          "expected": "3"
+        },
+        {
+          "input": "1\n42",
+          "expected": "0"
+        },
+        {
+          "input": "5\n-7 -7 -7 -7 -7",
+          "expected": "4"
+        }
+      ],
+      "id": 35
+    }
+  ]
+}

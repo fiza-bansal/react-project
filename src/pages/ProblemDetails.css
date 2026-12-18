@@ -191,3 +191,86 @@
     flex: 1;
   }
 }
+
+
+/* Compiler heading and language selector */
+.compiler-heading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.compiler-heading-row h2 {
+  margin: 0;
+  color: var(--text);
+  font: 700 1.1rem 'Syne', sans-serif;
+}
+
+.compiler-language {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.compiler-language label {
+  color: var(--muted);
+  font: 600 0.75rem 'Space Mono', monospace;
+}
+
+.compiler-language select {
+  min-width: 145px;
+  padding: 9px 34px 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  background: var(--surface-2);
+  color: var(--text);
+  font: 600 0.8rem 'Space Mono', monospace;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s,
+    background 0.2s;
+}
+
+.compiler-language select:hover {
+  border-color: var(--accent);
+}
+
+.compiler-language select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0, 229, 160, 0.13);
+}
+
+.compiler-language select option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.compiler-connecting {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin: 10px 0;
+}
+
+.algo-compiler .compiler-output {
+  margin-top: 10px;
+}
+
+@media (max-width: 650px) {
+  .compiler-heading-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .compiler-language {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .compiler-language select {
+    flex: 1;
+    max-width: 190px;
+  }
+}

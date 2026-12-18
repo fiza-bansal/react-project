@@ -2595,3 +2595,454 @@
     font-size: 9px;
   }
 }
+
+
+.battle-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0 26px;
+}
+
+.battle-choice-btn {
+  padding: 12px 10px;
+  border: 1px solid var(--border-color, #444);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.battle-choice-btn:hover,
+.battle-choice-btn.active {
+  border-color: #6366f1;
+  background: rgba(99, 102, 241, 0.14);
+}
+
+.battle-choice-btn.active {
+  font-weight: 700;
+}
+
+.battle-choice-heading {
+  margin-top: 8px;
+}
+
+.battle-difficulty-list {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0 24px;
+}
+
+.battle-difficulty-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--border-color, #444);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.battle-difficulty-btn span:first-child {
+  display: grid;
+  gap: 5px;
+}
+
+.battle-difficulty-btn small {
+  opacity: 0.7;
+}
+
+.battle-difficulty-btn:hover,
+.battle-difficulty-btn.active {
+  border-color: #6366f1;
+  background: rgba(99, 102, 241, 0.14);
+}
+
+.battle-difficulty-btn.active {
+  border-width: 2px;
+}
+
+.battle-selected-check {
+  color: #818cf8;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.battle-selection-summary {
+  margin: 18px 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: rgba(99, 102, 241, 0.12);
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .battle-choice-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* ========================= QUICK MATCH DESIGN UPDATE ========================= */
+
+/* Remove the decorative Battleground symbol */
+.solo-battleground .battle-header .battle-icon {
+  display: none;
+}
+
+/* Make Quick Match the main focus */
+.solo-battleground .battle-header {
+  margin-top: 10px;
+  margin-bottom: 18px;
+  padding: 10px;
+}
+
+.solo-battleground .battle-header h1 {
+  color: var(--text);
+}
+
+.solo-battleground .battle-header .battle-tag {
+  color: var(--accent-2);
+}
+
+/* Compact stats */
+.solo-battleground .mode-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0 20px;
+}
+
+.solo-battleground .mode-details span {
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+/* Subject selection */
+.battle-choice-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0 22px;
+}
+
+.battle-choice-btn {
+  padding: 12px 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.battle-choice-btn:hover,
+.battle-choice-btn.active {
+  border-color: var(--accent-2);
+  background: rgba(14, 165, 233, 0.13);
+  color: var(--accent-2);
+}
+
+.battle-choice-btn.active {
+  font-weight: 700;
+}
+
+/* Difficulty in three small boxes */
+.battle-difficulty-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin: 12px 0 18px;
+}
+
+.battle-difficulty-btn {
+  min-width: 0;
+  min-height: 48px;
+  justify-content: center;
+  padding: 10px 6px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface-2);
+  color: var(--text);
+  text-align: center;
+}
+
+.battle-difficulty-btn span:first-child {
+  display: block;
+}
+
+.battle-difficulty-btn small {
+  display: none;
+}
+
+.battle-difficulty-btn:hover,
+.battle-difficulty-btn.active {
+  border: 1px solid var(--accent);
+  background: rgba(0, 229, 160, 0.12);
+  color: var(--accent);
+}
+
+.battle-difficulty-btn.active {
+  font-weight: 700;
+}
+
+/* Remove selection checkmarks */
+.battle-selected-check {
+  display: none;
+}
+
+/* Compact selected options summary */
+.battle-selection-summary {
+  margin: 10px 0 18px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+/* Main Quick Match card */
+.solo-battleground .battle-mode-card {
+  padding: 24px;
+  border-color: var(--border);
+}
+
+.solo-battleground .battle-mode-card:hover,
+.solo-battleground .battle-mode-card.selected {
+  border-color: var(--accent);
+  box-shadow: var(--glow);
+}
+
+/* Start button */
+.solo-battleground .quick-match-start {
+  background: var(--accent);
+  color: #08131a;
+}
+
+.solo-battleground .quick-match-start:hover {
+  background: #00ffb3;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+  .battle-choice-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .battle-difficulty-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .solo-battleground .battle-mode-card {
+    padding: 18px;
+  }
+}
+
+
+/* ===== QUICK MATCH BUTTON COLORS ===== */
+
+/* Unselected subject buttons */
+.solo-battleground .battle-choice-btn {
+  background: #182235 !important;
+  border: 1px solid #26364f !important;
+  color: #e2e8f0 !important;
+}
+
+/* Selected subject button */
+.solo-battleground .battle-choice-btn.active {
+  background: rgba(0, 229, 160, 0.12) !important;
+  border: 1px solid #00e5a0 !important;
+  color: #00e5a0 !important;
+  font-weight: 700;
+}
+
+/* Hover effect for subjects */
+.solo-battleground .battle-choice-btn:hover:not(.active) {
+  border-color: #00e5a0 !important;
+  background: rgba(0, 229, 160, 0.06) !important;
+}
+
+/* Unselected difficulty buttons */
+.solo-battleground .battle-difficulty-btn {
+  background: #182235 !important;
+  border: 1px solid #26364f !important;
+  color: #e2e8f0 !important;
+}
+
+/* Selected difficulty button */
+.solo-battleground .battle-difficulty-btn.active {
+  background: rgba(0, 229, 160, 0.12) !important;
+  border: 1px solid #00e5a0 !important;
+  color: #00e5a0 !important;
+}
+
+/* Difficulty hover */
+.solo-battleground .battle-difficulty-btn:hover:not(.active) {
+  border-color: #00e5a0 !important;
+  background: rgba(0, 229, 160, 0.06) !important;
+}
+
+/* Start Quick Match button */
+.solo-battleground .quick-match-start {
+  background: rgba(0, 229, 160, 0.12) !important;
+  border: 1px solid #00e5a0 !important;
+  color: #00e5a0 !important;
+}
+
+.solo-battleground .quick-match-start:hover {
+  background: #00e5a0 !important;
+  color: #08131a !important;
+}
+
+
+/* ===== QUIZ ANSWER FEEDBACK ===== */
+
+/* Correct answer - keep green */
+.solo-battleground .battle-option.correct {
+  background: rgba(0, 229, 160, 0.14) !important;
+  border: 1px solid #00e5a0 !important;
+  color: #00e5a0 !important;
+}
+
+/* Incorrect selected answer - soft red */
+.solo-battleground .battle-option.incorrect {
+  background: rgba(239, 68, 68, 0.13) !important;
+  border: 1px solid #ef4444 !important;
+  color: #f87171 !important;
+}
+
+/* Keep feedback colors visible after selecting */
+.solo-battleground .battle-option.correct:disabled,
+.solo-battleground .battle-option.incorrect:disabled {
+  opacity: 1 !important;
+}
+
+
+/* ===== QUICK MATCH SUBJECT INPUT ===== */
+
+.solo-battleground .battle-subject-input {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 18px 0 26px;
+}
+
+.solo-battleground .battle-subject-input label {
+  color: var(--text);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.solo-battleground .battle-subject-input input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #182235;
+  color: var(--text);
+  outline: none;
+  font: inherit;
+  transition: 0.2s ease;
+}
+
+.solo-battleground .battle-subject-input input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0, 229, 160, 0.10);
+}
+
+.solo-battleground .battle-subject-input input::placeholder {
+  color: #8491a5;
+}
+
+.solo-battleground .battle-subject-input small {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+
+/* ===== BATTLEGROUND SUBJECT DROPDOWN ===== */
+
+.solo-battleground .battle-subject-input select {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #182235;
+  color: var(--text);
+  outline: none;
+  font: inherit;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.solo-battleground .battle-subject-input select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0, 229, 160, 0.10);
+}
+
+.solo-battleground .battle-subject-input select option {
+  background: #182235;
+  color: #e2e8f0;
+}
+
+/* Topic input */
+.solo-battleground .battle-subject-input input.topic-invalid {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.10);
+}
+
+/* Topic validation message */
+.solo-battleground .topic-error-message {
+  color: #f87171 !important;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* Disabled subject dropdown */
+.solo-battleground .battle-subject-input select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+/* Center the buttons in the Ready to Enter the Arena section */
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+
+/* AI question generation loading spinner */
+.battle-loading-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.battle-spinner {
+  width: 19px;
+  height: 19px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  display: inline-block;
+  animation: battle-spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes battle-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
